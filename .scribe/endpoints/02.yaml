@@ -1,0 +1,141 @@
+name: Sismos
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/earthquakes
+    metadata:
+      groupName: Sismos
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Sismos reportados'
+      description: ''
+      authenticated: false
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      outFields:
+        name: outFields
+        description: 'Campos a retornar en la respuesta.'
+        required: true
+        example: '*'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      where:
+        name: where
+        description: 'Condición WHERE para filtrar los datos.'
+        required: true
+        example: 'magnitud >= 4.0'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      f:
+        name: f
+        description: 'Formato de respuesta. Must be one of: json, geojson.'
+        required: true
+        example: geojson
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      orderByFields:
+        name: orderByFields
+        description: 'optional Campos para ordenar los resultados.'
+        required: false
+        example: 'fechaevento DESC'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      resultRecordCount:
+        name: resultRecordCount
+        description: 'optional Número máximo de registros a retornar (1-100).'
+        required: false
+        example: 50
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      returnGeometry:
+        name: returnGeometry
+        description: 'optional Incluir geometría en la respuesta.'
+        required: false
+        example: 'true'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanQueryParameters:
+      outFields: '*'
+      where: 'magnitud >= 4.0'
+      f: geojson
+      orderByFields: 'fechaevento DESC'
+      resultRecordCount: 50
+      returnGeometry: 'true'
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            },
+            "message": "Sismos obtenidos exitosamente"
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "success": false,
+            "data": null,
+            "message": "Parámetros de validación fallidos",
+            "errors": {
+              "outFields": ["El campo outFields es obligatorio."],
+              "where": ["El campo where es obligatorio."],
+              "f": ["El campo f es obligatorio."]
+            }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 500
+        content: |-
+          {
+            "success": false,
+            "data": null,
+            "message": "Error interno del servidor"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
